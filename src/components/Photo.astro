@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import { photos, type PhotoKey } from '../data/photos';
+
+interface Props {
+  /** Llave en `src/data/photos.ts`. */
+  name: PhotoKey;
+  alt: string;
+  /** Texto del placeholder mientras el cliente no entrega la foto. */
+  placeholder: string;
+  /** Fondo sobre el que vive el placeholder. */
+  tone?: 'light' | 'dark';
+  loading?: 'eager' | 'lazy';
+  widths?: number[];
+  sizes?: string;
+}
+
+const {
+  name,
+  alt,
+  placeholder,
+  tone = 'light',
+  loading = 'lazy',
+  widths = [480, 800, 1200, 1600],
+  sizes = '100vw',
+} = Astro.props;
+
+const src = photos[name];
+---
+
+{
+  src ? (
+    <Image
+      src={src}
+      alt={alt}
+      widths={widths}
+      sizes={sizes}
+      loading={loading}
+      fetchpriority={loading === 'eager' ? 'high' : 'auto'}
+      decoding="async"
+      class="h-full w-full object-cover"
+    />
+  ) : (
+    <div
+      role="img"
+      aria-label={placeholder}
+      class:list={[
+        'flex h-full w-full items-center justify-center px-6 text-center text-[13px] leading-relaxed',
+        tone === 'dark'
+          ? 'bg-cream/[0.04] text-cream/50 inset-ring inset-ring-cream/12'
+          : 'bg-ink/[0.04] text-ink/50 inset-ring inset-ring-ink/10',
+      ]}
+    >
+      {placeholder}
+    </div>
+  )
+}

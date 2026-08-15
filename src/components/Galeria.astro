@@ -1,0 +1,52 @@
+---
+import Photo from './Photo.astro';
+import { galeria, site } from '../data/site';
+---
+
+<section id="galeria" class="bg-cream px-[28px] py-24 max-md:px-5 max-md:py-16">
+  <div class="mx-auto max-w-[1180px]">
+    <div class="flex flex-wrap items-end justify-between gap-[18px]">
+      <div>
+        <p class="font-script text-[34px] text-matcha">en la fiesta</p>
+        <h2
+          class="mt-1.5 font-serif text-[clamp(34px,4.4vw,56px)] leading-[1.05] font-normal text-ink"
+        >
+          Así se ve Alta<br />en tu evento.
+        </h2>
+      </div>
+      <a
+        href={site.instagram}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-full border border-ink/25 px-6 py-3 text-[14px] font-medium text-ink hover:border-ink hover:bg-ink hover:text-cream"
+        >{site.instagramHandle} ↗</a
+      >
+    </div>
+
+    <div
+      class="mt-11 grid auto-rows-[230px] grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-[14px] max-lg:grid-cols-2 max-md:auto-rows-[170px]"
+    >
+      {
+        galeria.map((g) => (
+          <figure
+            class:list={[
+              'relative overflow-hidden rounded-[14px]',
+              g.span === 2 ? 'row-span-2' : 'row-span-1',
+            ]}
+          >
+            <Photo
+              name={g.slot}
+              alt={g.alt}
+              placeholder={g.placeholder}
+              sizes="(max-width: 1023px) 50vw, 200px"
+              widths={[200, 400, 600]}
+            />
+            <figcaption class="pointer-events-none absolute bottom-2 left-[14px] font-serif text-[15px] text-cream italic [text-shadow:0_1px_10px_rgba(14,13,11,0.6)]">
+              {g.caption}
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,56 @@
+---
+import { menuCols, showPromo } from '../data/site';
+---
+
+{/* Sin precios en la web por decisión de diseño: viven solo en la app. */}
+<section id="menu" class="on-dark bg-ink px-[28px] py-24 max-md:px-5 max-md:py-16">
+  <div class="mx-auto max-w-[1180px]">
+    <p class="font-script text-[34px] text-matcha-soft">de la barra</p>
+
+    <div class="mt-1.5 flex flex-wrap items-end justify-between gap-[18px]">
+      <h2 class="font-serif text-[clamp(34px,4.4vw,56px)] leading-[1.05] font-normal text-cream">
+        ¿Un off-white, un matcha<br />pistache… o un horchatita?
+      </h2>
+      {/* content-box: los 320px del handoff son de texto, sin contar el padding
+          — con border-box la segunda línea se parte en dos. */}
+      {
+        showPromo && (
+          <div class="max-w-[320px] [box-sizing:content-box] rounded-[14px] border border-dashed border-gold/55 px-[22px] py-3.5 text-[14px] leading-[1.5] text-gold">
+            <strong class="font-serif text-[18px] font-normal italic">Martes de Matcha</strong>
+            <br />2do a mitad de precio con nuestra loyalty card.
+          </div>
+        )
+      }
+    </div>
+
+    <div
+      class="mt-12 grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-[22px] max-md:grid-cols-1"
+    >
+      {
+        menuCols.map((col) => (
+          <div class="rounded-[18px] border border-cream/14 px-[30px] py-7 max-md:px-6">
+            <div class="flex items-center justify-between gap-3">
+              <h3 class="font-serif text-[30px] font-normal text-cream">{col.titulo}</h3>
+              <span class:list={['h-2.5 w-2.5 rounded-full', col.dot]} aria-hidden="true" />
+            </div>
+            <div class="mt-[18px] flex flex-col">
+              {col.items.map((item) => (
+                <div class="flex items-baseline gap-3 border-b border-cream/10 py-[13px]">
+                  <span class="text-[16px] font-medium text-cream">{item.nombre}</span>
+                  <span class="flex-1 border-b border-dotted border-cream/25" aria-hidden="true" />
+                  <span class="text-right font-serif text-[15px] text-cream/60 italic">
+                    {item.nota}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <p class="mt-[26px] text-[13.5px] text-cream/50">
+      Todo disponible caliente o frío, en barra y en eventos.
+    </p>
+  </div>
+</section>

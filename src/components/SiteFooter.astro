@@ -1,0 +1,18 @@
+---
+import { site } from '../data/site';
+---
+
+<footer class="on-dark border-t border-cream/12 bg-ink px-[28px] py-9 max-md:px-5">
+  <div class="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-[18px]">
+    <span class="font-script text-[44px] leading-none text-cream" aria-hidden="true">Ac</span>
+    <p class="text-[13.5px] text-cream/55">
+      Alta | Café &amp; Matcha · {site.area} · {site.hours}
+    </p>
+    <a
+      href={site.instagram}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="text-[13.5px] text-cream/75 underline hover:text-gold">{site.instagramHandle}</a
+    >
+  </div>
+</footer>

@@ -1,0 +1,62 @@
+---
+import Photo from './Photo.astro';
+import { eventos, site } from '../data/site';
+---
+
+<section id="eventos" class="bg-cream px-[28px] py-24 max-md:px-5 max-md:py-16">
+  <div class="mx-auto max-w-[1180px]">
+    <p class="font-script text-[34px] text-matcha">servimos café en eventos</p>
+
+    <div class="mt-1.5 flex flex-wrap items-end justify-between gap-[18px]">
+      <h2 class="font-serif text-[clamp(34px,4.4vw,56px)] leading-[1.05] font-normal text-ink">
+        Llevamos la barra<br />a tu celebración.
+      </h2>
+      <p class="max-w-[380px] text-[15px] leading-[1.6] text-ink/65">
+        Carrito, baristas y menú a la medida. Tú pones la fiesta; nosotros, el café que tus
+        invitados no se van a perder.
+      </p>
+    </div>
+
+    <div
+      class="mt-12 grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-[22px] max-md:grid-cols-1 md:max-lg:grid-cols-2"
+    >
+      {
+        eventos.map((ev) => (
+          <article class="flex flex-col overflow-hidden rounded-[18px] border border-ink/8 bg-cream-raised">
+            <div class="h-[300px]">
+              <Photo
+                name={ev.slot}
+                alt={ev.alt}
+                placeholder={ev.placeholder}
+                sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 380px"
+                widths={[380, 560, 760]}
+              />
+            </div>
+            <div class="px-6 pt-[22px] pb-[26px]">
+              <p class="font-serif text-[16px] text-gold-deep italic">{ev.pov}</p>
+              <h3 class="mt-1.5 mb-2 font-serif text-[28px] font-normal text-ink">{ev.titulo}</h3>
+              <p class="text-[14.5px] leading-[1.6] text-ink/65">{ev.desc}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div
+      class="on-dark mt-10 flex flex-wrap items-center gap-4 rounded-[18px] bg-ink px-[30px] py-[26px] text-cream max-md:px-6"
+    >
+      <span class="font-script text-[38px] leading-none text-matcha-soft" aria-hidden="true">Ac</span>
+      <p class="min-w-[240px] flex-1 text-[15px] leading-[1.55] text-cream/85">
+        Agenda disponible para bodas, cumpleaños, baby showers, despedidas y activaciones de marca
+        en Tlaxcala, Puebla y alrededores.
+      </p>
+      <a
+        href={site.instagram}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-full bg-cream px-6 py-3 text-[14px] font-semibold text-ink hover:bg-matcha-soft max-md:w-full max-md:text-center"
+        >Escríbenos por DM</a
+      >
+    </div>
+  </div>
+</section>

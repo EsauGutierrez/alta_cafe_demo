@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.env
+.env.production
+npm-debug.log*
+
+# Archivos internos, no forman parte del sitio
+*.zip
+Propuesta comercial.pdf
+design_handoff_landing/

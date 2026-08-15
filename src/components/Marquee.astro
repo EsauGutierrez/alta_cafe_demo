@@ -1,0 +1,26 @@
+---
+import { marqueeTerms } from '../data/site';
+
+// El track recorre -50%, así que las dos mitades tienen que ser idénticas.
+// La segunda es decorativa: se oculta al lector de pantalla.
+const halves = [
+  { terms: marqueeTerms, hidden: false },
+  { terms: marqueeTerms, hidden: true },
+];
+---
+
+<div class="on-dark overflow-hidden border-y border-cream/12 bg-ink">
+  <div class="marquee-track flex py-3.5">
+    {
+      halves.map((half) => (
+        <div class="flex" aria-hidden={half.hidden ? 'true' : undefined}>
+          {half.terms.map((term) => (
+            <span class="flex items-center gap-7 pr-7 font-serif text-[18px] whitespace-nowrap text-cream italic">
+              {term} <span class="text-matcha">✦</span>
+            </span>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>

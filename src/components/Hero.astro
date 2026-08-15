@@ -1,0 +1,59 @@
+---
+import Photo from './Photo.astro';
+import { site } from '../data/site';
+
+const overlay =
+  'linear-gradient(180deg, rgba(14,13,11,0.35) 0%, rgba(14,13,11,0) 35%, rgba(14,13,11,0.72) 82%, rgba(14,13,11,0.82) 94%, rgba(14,13,11,0) 100%)';
+---
+
+<section
+  id="inicio"
+  class="on-dark relative flex min-h-[88vh] items-end bg-ink max-md:min-h-[92vh]"
+>
+  <div class="absolute inset-0">
+    <Photo
+      name="hero"
+      alt="Carrito de café de Alta Caffè montado en un evento"
+      placeholder="Foto hero: carrito de café en un evento"
+      tone="dark"
+      loading="eager"
+      sizes="100vw"
+      widths={[640, 960, 1280, 1920, 2560]}
+    />
+  </div>
+
+  <div class="pointer-events-none absolute inset-0" style={`background:${overlay}`}></div>
+
+  {/* Gutter fuera del cap para que el contenido mida 1180px y quede alineado
+      con el resto de las secciones, igual que en el prototipo (content-box). */}
+  <div class="relative w-full px-[28px] pt-[120px] pb-[84px] max-md:px-5">
+    <div class="mx-auto max-w-[1180px] text-cream">
+      <p class="mb-2.5 font-serif text-[clamp(18px,2.2vw,24px)] italic text-gold">
+        pov: el mejor café para tu evento
+      </p>
+      <h1
+        class="font-serif text-[clamp(44px,7vw,92px)] leading-[1.02] font-normal tracking-[-0.01em]"
+      >
+        Café &amp; matcha de especialidad,<br />donde tú celebras.
+      </h1>
+
+      <div class="mt-[30px] flex flex-wrap items-center gap-[14px]">
+        <a
+          href={site.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-full bg-cream px-7 py-3.5 text-[15px] font-semibold text-ink hover:bg-matcha-soft max-md:w-full max-md:text-center"
+          >Cotiza tu barra</a
+        >
+        <a
+          href="#menu"
+          class="rounded-full border border-cream/50 px-7 py-3.5 text-[15px] font-medium text-cream hover:border-cream max-md:w-full max-md:text-center"
+          >Ver menú</a
+        >
+        <span class="ml-auto text-[14px] text-cream/85 max-md:ml-0 max-md:w-full">
+          🕣 {site.hours}&nbsp;&nbsp;·&nbsp;&nbsp;📍 {site.area}
+        </span>
+      </div>
+    </div>
+  </div>
+</section>

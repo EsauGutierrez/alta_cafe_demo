@@ -1,0 +1,94 @@
+@import 'tailwindcss';
+
+/* El handoff no es código de producción: si Tailwind lo escanea, genera
+   utilidades fantasma a partir del markup del prototipo. */
+@source not "../../design_handoff_landing";
+
+/* Design tokens — handoff "Design Tokens". Los hex son finales. */
+@theme {
+  --color-ink: #0e0d0b;
+  --color-cream: #f4f0e8;
+  --color-cream-raised: #fffdf8;
+  --color-matcha: #6b7b4c;
+  --color-matcha-soft: #dce3c8;
+  --color-matcha-deep: #3c4a26;
+  --color-gold: #e9c46a;
+  --color-gold-deep: #b08a3e;
+
+  --font-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-script: 'Pinyon Script', cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* El header es sticky (~69px); sin esto las anclas quedan debajo de él. */
+    scroll-padding-top: 84px;
+    /* El prototipo no trae reset, así que hereda el `normal` del navegador.
+       Preflight lo forzaría a 1.5 y cada fila del menú crecería ~5px. Los
+       line-heights del handoff (1.02, 1.05, 1.5, 1.55, 1.6…) van declarados
+       elemento por elemento. */
+    line-height: normal;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  h1,
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-matcha-soft);
+  }
+
+  /* Focus obligatorio en producción (el prototipo no lo define):
+     anillo de 2px, matcha sobre claro / matcha-soft sobre oscuro, 2px de offset. */
+  :focus-visible {
+    outline: 2px solid var(--color-matcha);
+    outline-offset: 2px;
+  }
+
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-matcha-soft);
+  }
+}
+
+@layer components {
+  /* Marquee: la lista se duplica y el track recorre -50%. */
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .marquee-track {
+    width: max-content;
+    animation: marquee 22s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track {
+    animation-play-state: paused;
+  }
+}
